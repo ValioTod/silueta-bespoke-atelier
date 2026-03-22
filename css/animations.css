@@ -1,0 +1,30 @@
+/* ════════════════════════════════════════════════════
+   ANIMATIONS — Scroll reveals, parallax threads
+   ════════════════════════════════════════════════════ */
+
+.reveal-up,.reveal-left,.reveal-right{
+  opacity:0;transition:opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+  will-change:opacity,transform;
+}
+.reveal-up{transform:translateY(50px)}
+.reveal-left{transform:translateX(-60px)}
+.reveal-right{transform:translateX(60px)}
+
+.reveal-up.visible,
+.reveal-left.visible,
+.reveal-right.visible{
+  opacity:1;transform:translate(0);
+}
+
+/* stagger children */
+.reveal-up:nth-child(2){transition-delay:.08s}
+.reveal-up:nth-child(3){transition-delay:.16s}
+.reveal-up:nth-child(4){transition-delay:.24s}
+
+/* ── Gold Thread Parallax Guides ─────────────────── */
+.section::before{
+  content:'';position:absolute;top:0;left:6%;
+  width:1px;height:100%;
+  background:linear-gradient(180deg,transparent,var(--gold-dim),transparent);
+  pointer-events:none;opacity:.35;
+}

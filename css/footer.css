@@ -1,0 +1,42 @@
+/* ════════════════════════════════════════════════════
+   FOOTER
+   ════════════════════════════════════════════════════ */
+
+.footer{
+  padding:4rem 0 2rem;border-top:1px solid var(--gold-dim);
+  background:var(--black);position:relative;overflow:hidden;
+}
+.footer-grid{
+  display:flex;justify-content:space-between;align-items:start;
+  flex-wrap:wrap;gap:2rem;
+}
+.footer-brand .logo-text{display:block;margin-bottom:.15rem}
+.footer-brand .logo-sub{display:block;margin-bottom:1rem}
+.footer-copy{font-size:.72rem;opacity:.4}
+.footer-links{display:flex;flex-wrap:wrap;gap:1.5rem}
+.footer-links a{
+  font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  transition:color .3s;
+}
+.footer-links a:hover{color:var(--gold)}
+
+.footer-thread{
+  position:absolute;bottom:0;left:0;width:200%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  animation:threadScroll 12s linear infinite;
+}
+@keyframes threadScroll{
+  0%{transform:translateX(-50%)}
+  100%{transform:translateX(0)}
+}
+
+/* ── ASMR Toggle ─────────────────────────────────── */
+.asmr-toggle{
+  position:fixed;bottom:1.5rem;right:1.5rem;z-index:900;
+  padding:.5rem 1rem;border:1px solid var(--gold-dim);
+  font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;
+  background:rgba(0,18,32,.85);backdrop-filter:blur(10px);
+  transition:all .3s;
+}
+.asmr-toggle:hover{border-color:var(--gold);color:var(--gold)}
+.asmr-toggle.active{background:var(--gold);color:var(--black)}
