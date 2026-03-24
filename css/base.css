@@ -16,7 +16,7 @@
   --dur:    .8s;
 }
 
-html{scroll-behavior:smooth;overflow-x:hidden;font-size:16px}
+html{scroll-behavior:auto;overflow-x:hidden;font-size:16px}
 body{
   font-family:var(--sans);
   background:var(--navy);
@@ -39,9 +39,21 @@ button{cursor:pointer;font-family:inherit;border:none;background:none;color:inhe
   display:inline-block;padding:.9rem 2.4rem;
   font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;
   transition:all .4s var(--ease);
+  position:relative;overflow:hidden;
+}
+.btn::before{
+  content:'';position:absolute;inset:0;
+  background:var(--gold);
+  transform:translateY(100%);
+  transition:transform .5s var(--ease);
+  z-index:-1;
+}
+.btn:hover::before{
+  transform:translateY(0);
 }
 .btn-gold{background:var(--gold);color:var(--black)}
-.btn-gold:hover{background:var(--white);box-shadow:0 0 40px rgba(212,175,55,.35)}
+.btn-gold:hover{box-shadow:0 0 50px rgba(212,175,55,.4)}
+.btn-gold::before{background:var(--white)}
 .btn-outline{border:1px solid var(--gold);color:var(--gold)}
-.btn-outline:hover{background:var(--gold);color:var(--black)}
+.btn-outline:hover{color:var(--black)}
 .full-width{width:100%;text-align:center}

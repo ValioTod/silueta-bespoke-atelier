@@ -66,11 +66,16 @@ function initWebGL() {
   group.position.y = -0.3;
   scene.add(group);
 
-  // Lighting
-  var pointLight = new THREE.PointLight(0xD4AF37, 0.6, 10);
+  // Lighting — warm gold ambience
+  var pointLight = new THREE.PointLight(0xD4AF37, 0.8, 10);
   pointLight.position.set(2, 3, 4);
   scene.add(pointLight);
-  scene.add(new THREE.AmbientLight(0xffffff, 0.15));
+
+  var pointLight2 = new THREE.PointLight(0xD4AF37, 0.3, 10);
+  pointLight2.position.set(-3, -1, 3);
+  scene.add(pointLight2);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.12));
 
   // Mouse drag rotation
   var isDragging = false;
@@ -89,8 +94,15 @@ function initWebGL() {
   // Animation loop
   function animate() {
     requestAnimationFrame(animate);
-    if (autoRotate) group.rotation.y += 0.004;
-    group.position.y = -0.3 + Math.sin(Date.now() * 0.001) * 0.06;
+    if (autoRotate) group.rotation.y += 0.003;
+    var time = Date.now() * 0.001;
+    group.position.y = -0.3 + Math.sin(time) * 0.08;
+    // Gentle breathing scale
+    var breathe = 1 + Math.sin(time * 0.5) * 0.015;
+    group.scale.set(breathe, breathe, breathe);
+    // Slight light orbit
+    pointLight.position.x = 2 + Math.sin(time * 0.7) * 1.5;
+    pointLight.position.z = 4 + Math.cos(time * 0.7) * 1.5;
     renderer.render(scene, camera);
   }
   animate();

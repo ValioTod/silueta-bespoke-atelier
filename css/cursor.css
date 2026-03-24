@@ -1,0 +1,65 @@
+/* ════════════════════════════════════════════════════
+   CURSOR — Custom dot + ring (award-level)
+   ════════════════════════════════════════════════════ */
+
+.cursor{
+  position:fixed;top:0;left:0;z-index:10000;
+  pointer-events:none;
+  mix-blend-mode:difference;
+  opacity:0;
+  transition:opacity .3s;
+}
+body:not(.is-loading) .cursor{ opacity:1 }
+
+.cursor-dot{
+  width:6px;height:6px;
+  background:var(--white);
+  border-radius:50%;
+  position:absolute;
+  transform:translate(-50%,-50%);
+  transition:width .3s var(--ease), height .3s var(--ease), background .3s;
+}
+.cursor-ring{
+  width:36px;height:36px;
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:50%;
+  position:absolute;
+  transform:translate(-50%,-50%);
+  transition:width .4s var(--ease), height .4s var(--ease),
+             border-color .4s, background .4s;
+}
+
+/* Hover states */
+.cursor.is-hover .cursor-dot{
+  width:10px;height:10px;
+  background:var(--gold);
+}
+.cursor.is-hover .cursor-ring{
+  width:56px;height:56px;
+  border-color:var(--gold);
+}
+
+/* Magnetic hover — ring expands, dot hides */
+.cursor.is-magnetic .cursor-dot{
+  width:0;height:0;
+}
+.cursor.is-magnetic .cursor-ring{
+  width:72px;height:72px;
+  border-color:var(--gold);
+  background:rgba(212,175,55,.08);
+}
+
+/* Text-reveal state — ring becomes large circle with label */
+.cursor.is-drag .cursor-dot{
+  width:0;height:0;
+}
+.cursor.is-drag .cursor-ring{
+  width:80px;height:80px;
+  border-color:var(--gold);
+  background:rgba(212,175,55,.12);
+}
+
+/* Hide on touch devices */
+@media(hover:none) and (pointer:coarse){
+  .cursor{display:none}
+}

@@ -13,8 +13,10 @@
 
   <!-- Styles -->
   <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/preloader.css" />
   <link rel="stylesheet" href="css/navbar.css" />
   <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/marquee.css" />
   <link rel="stylesheet" href="css/sections.css" />
   <link rel="stylesheet" href="css/forms.css" />
   <link rel="stylesheet" href="css/footer.css" />
@@ -22,6 +24,33 @@
   <link rel="stylesheet" href="css/responsive.css" />
 </head>
 <body>
+
+  <!-- ═══════════════════════════════════════════
+       PRELOADER — Cinematic brand reveal
+  ═══════════════════════════════════════════ -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-line"></div>
+      <div class="preloader-brand">
+        <span class="preloader-name">MANUEL FERNÁNDEZ</span>
+        <span class="preloader-sub">SILUETA&nbsp;·&nbsp;BESPOKE</span>
+      </div>
+      <span class="preloader-counter" id="preloaderCounter">0</span>
+    </div>
+    <div class="preloader-cols">
+      <div class="preloader-col"></div>
+      <div class="preloader-col"></div>
+      <div class="preloader-col"></div>
+      <div class="preloader-col"></div>
+      <div class="preloader-col"></div>
+    </div>
+  </div>
+
+  <!-- Noise grain overlay -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" aria-hidden="true"></div>
 
   <!-- ═══════════════════════════════════════════
        NAVIGATION
@@ -73,10 +102,10 @@
          data-es="Arquitectura para el hombre moderno. Donde la artesanía ancestral se encuentra con la precisión de 2035."
          data-en="Architecture for the modern man. Where ancestral craftsmanship meets the precision of 2035.">Arquitectura para el hombre moderno. Donde la artesanía ancestral se encuentra con la precisión de 2035.</p>
       <div class="hero-ctas reveal-up">
-        <a href="#booking" class="btn btn-gold"
+        <a href="#booking" class="btn btn-gold magnetic"
            data-es="SOLICITAR CONSULTA PRIVADA"
            data-en="REQUEST A PRIVATE CONSULTATION">SOLICITAR CONSULTA PRIVADA</a>
-        <a href="#bespoke" class="btn btn-outline"
+        <a href="#bespoke" class="btn btn-outline magnetic"
            data-es="EXPLORAR LA EXPERIENCIA"
            data-en="EXPLORE THE EXPERIENCE">EXPLORAR LA EXPERIENCIA</a>
       </div>
@@ -147,6 +176,28 @@
       </div>
     </div>
   </section>
+
+  <!-- ═══════════════════════════════════════════
+       MARQUEE STRIP 1
+  ═══════════════════════════════════════════ -->
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span>BESPOKE</span><span class="marquee-dot">✦</span>
+      <span>SASTRERÍA</span><span class="marquee-dot">✦</span>
+      <span>IDENTIDAD</span><span class="marquee-dot">✦</span>
+      <span>ARTESANÍA</span><span class="marquee-dot">✦</span>
+      <span>LEGADO</span><span class="marquee-dot">✦</span>
+      <span>SILUETA</span><span class="marquee-dot">✦</span>
+      <span>2035</span><span class="marquee-dot">✦</span>
+      <span>BESPOKE</span><span class="marquee-dot">✦</span>
+      <span>SASTRERÍA</span><span class="marquee-dot">✦</span>
+      <span>IDENTIDAD</span><span class="marquee-dot">✦</span>
+      <span>ARTESANÍA</span><span class="marquee-dot">✦</span>
+      <span>LEGADO</span><span class="marquee-dot">✦</span>
+      <span>SILUETA</span><span class="marquee-dot">✦</span>
+      <span>2035</span><span class="marquee-dot">✦</span>
+    </div>
+  </div>
 
   <!-- ═══════════════════════════════════════════
        3 · THE TAILORING — LA SASTRERÍA
@@ -272,6 +323,28 @@
       </div>
     </div>
   </section>
+
+  <!-- ═══════════════════════════════════════════
+       MARQUEE STRIP 2 (reverse)
+  ═══════════════════════════════════════════ -->
+  <div class="marquee-strip marquee-strip--reverse">
+    <div class="marquee-track">
+      <span>WOOL</span><span class="marquee-dot">✦</span>
+      <span>CASHMERE</span><span class="marquee-dot">✦</span>
+      <span>SILK</span><span class="marquee-dot">✦</span>
+      <span>PRECISION</span><span class="marquee-dot">✦</span>
+      <span>HERITAGE</span><span class="marquee-dot">✦</span>
+      <span>CEREMONY</span><span class="marquee-dot">✦</span>
+      <span>ATELIER</span><span class="marquee-dot">✦</span>
+      <span>WOOL</span><span class="marquee-dot">✦</span>
+      <span>CASHMERE</span><span class="marquee-dot">✦</span>
+      <span>SILK</span><span class="marquee-dot">✦</span>
+      <span>PRECISION</span><span class="marquee-dot">✦</span>
+      <span>HERITAGE</span><span class="marquee-dot">✦</span>
+      <span>CEREMONY</span><span class="marquee-dot">✦</span>
+      <span>ATELIER</span><span class="marquee-dot">✦</span>
+    </div>
+  </div>
 
   <!-- ═══════════════════════════════════════════
        5 · CRAFTSMANSHIP — THE ARCHITECTURE OF DETAIL
@@ -473,6 +546,15 @@
     </div>
     <!-- Gold thread parallax line -->
     <div class="footer-thread"></div>
+
+    <!-- Wave SVG at bottom -->
+    <div class="footer-wave">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="wave-path wave-1" d="M0,60 C360,120 720,0 1080,60 C1260,90 1380,80 1440,60 L1440,120 L0,120 Z" />
+        <path class="wave-path wave-2" d="M0,80 C240,30 480,100 720,60 C960,20 1200,90 1440,60 L1440,120 L0,120 Z" />
+        <path class="wave-path wave-3" d="M0,90 C180,50 360,110 540,70 C720,30 900,100 1080,60 C1260,20 1380,80 1440,70 L1440,120 L0,120 Z" />
+      </svg>
+    </div>
   </footer>
 
   <!-- ASMR Toggle -->
@@ -481,9 +563,15 @@
 
   <!-- Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="js/navbar.js"></script>
+  <script src="js/preloader.js"></script>
+  <script src="js/smooth-scroll.js"></script>
   <script src="js/scroll-reveal.js"></script>
   <script src="js/parallax.js"></script>
+  <script src="js/horizontal.js"></script>
   <script src="js/glossary.js"></script>
   <script src="js/configurator.js"></script>
   <script src="js/slider.js"></script>
